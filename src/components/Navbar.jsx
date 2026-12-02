@@ -1,0 +1,115 @@
+import logoImg from '../assets/logo.png'
+import './Navbar.css'
+
+export default function Navbar({
+  seccionActiva = 'inicio',
+  onCambiarSeccion,
+  busqueda = '',
+  onBuscarChange,
+  cantidadCarrito = 0,
+  usuarioActual = null,
+}) {
+  const manejarSubmit = (e) => {
+    e.preventDefault()
+    if (onCambiarSeccion) onCambiarSeccion('catalogo')
+  }
+
+  const inicialUsuario = usuarioActual?.nombreUsuario
+    ? usuarioActual.nombreUsuario.trim().charAt(0).toUpperCase()
+    : null
+
+  return (
+    <header className="gz-navbar">
+      <div className="gz-navbar__left">
+        <button
+          type="button"
+          className="gz-brand"
+          onClick={() => onCambiarSeccion && onCambiarSeccion('inicio')}
+          aria-label="GameZone Inicio"
+        >
+          <img src={logoImg} alt="Logo GameZone" className="gz-brand__logo" />
+        </button>
+
+        <nav className="gz-nav-links" aria-label="Navegación principal">
+          <button
+            type="button"
+            className={`gz-nav-link ${seccionActiva === 'inicio' ? 'is-active' : ''}`}
+            onClick={() => onCambiarSeccion && onCambiarSeccion('inicio')}
+          >
+            Inicio
+          </button>
+          <button
+            type="button"
+            className={`gz-nav-link ${seccionActiva === 'categorias' ? 'is-active' : ''}`}
+            onClick={() => onCambiarSeccion && onCambiarSeccion('categorias')}
+          >
+            Categorías
+          </button>
+          <button
+            type="button"
+            className={`gz-nav-link ${seccionActiva === 'comunidad' ? 'is-active' : ''}`}
+            onClick={() => onCambiarSeccion && onCambiarSeccion('comunidad')}
+          >
+            Comunidad
+          </button>
+        </nav>
+      </div>
+
+      <div className="gz-navbar__right">
+        <form className="gz-search" onSubmit={manejarSubmit}>
+          <input
+            type="search"
+            className="gz-search__input"
+            placeholder="Buscar..."
+            value={busqueda}
+            onChange={(e) => onBuscarChange && onBuscarChange(e.target.value)}
+            aria-label="Buscar juegos"
+          />
+          <button type="submit" className="gz-search__btn" aria-label="Buscar">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" strokeLinecap="round" />
+            </svg>
+          </button>
+        </form>
+
+        <button
+          type="button"
+          className="gz-navbar__icon-btn gz-navbar__cart-btn"
+          onClick={() => onCambiarSeccion && onCambiarSeccion('carrito')}
+          aria-label="Ver carrito de compras"
+        >
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="9" cy="20" r="1.5" />
+            <circle cx="18" cy="20" r="1.5" />
+            <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.5L22 7H6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          {cantidadCarrito > 0 && (
+            <span className="gz-cart-badge">{cantidadCarrito}</span>
+          )}
+        </button>
+
+        <button
+          type="button"
+          className={`gz-navbar__icon-btn ${seccionActiva === 'usuario' ? 'is-active' : ''}`}
+          onClick={() => onCambiarSeccion && onCambiarSeccion('usuario')}
+          aria-label={
+            usuarioActual
+              ? `Perfil de ${usuarioActual.nombreUsuario}`
+              : 'Perfil y registro de usuario'
+          }
+          title={usuarioActual ? usuarioActual.nombreUsuario : 'Iniciar sesión / Registrarse'}
+        >
+          {inicialUsuario ? (
+            <span className="gz-user-avatar">{inicialUsuario}</span>
+          ) : (
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" strokeLinecap="round" />
+            </svg>
+          )}
+        </button>
+      </div>
+    </header>
+  )
+}

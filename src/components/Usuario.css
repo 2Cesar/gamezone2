@@ -1,0 +1,331 @@
+.gz-auth-wrapper {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5.5rem 1rem 4rem;
+}
+
+.gz-auth-card {
+  width: 100%;
+  max-width: 560px;
+  background: #07090e;
+  border: 2px solid #00f7ff;
+  border-radius: 22px;
+  padding: 2.8rem 2.5rem 2.4rem;
+  box-shadow:
+    0 0 18px rgba(0, 247, 255, 0.35),
+    inset 0 0 14px rgba(0, 247, 255, 0.12);
+  color: #f8fafc;
+}
+
+.gz-auth-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.gz-auth-logo {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px rgba(0, 247, 255, 0.55));
+}
+
+.gz-auth-title {
+  margin: 0;
+  font-size: 2.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #00f7ff;
+  text-shadow: 0 0 18px rgba(0, 247, 255, 0.65);
+}
+
+.gz-auth-subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: #e2e8f0;
+  max-width: 400px;
+}
+
+.gz-auth-error {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(248, 113, 113, 0.6);
+  color: #fca5a5;
+  font-size: 0.9rem;
+}
+
+.gz-auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.1rem;
+}
+
+.gz-auth-field label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.gz-auth-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 247, 255, 0.45);
+  background: #0c0f16;
+  color: #ffffff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gz-auth-field input::placeholder {
+  color: #64748b;
+}
+
+.gz-auth-field input:focus {
+  border-color: #00f7ff;
+  box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+}
+
+.gz-auth-terms {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1.1rem 0 1.5rem;
+  font-size: 0.92rem;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.gz-auth-terms input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #00f7ff;
+  cursor: pointer;
+}
+
+.gz-auth-terms a {
+  color: #00f7ff;
+  text-decoration: none;
+}
+
+.gz-auth-terms a:hover {
+  text-decoration: underline;
+}
+
+.gz-auth-submit {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border: none;
+  border-radius: 10px;
+  background: #00f7ff;
+  color: #05080f;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(0, 247, 255, 0.45);
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.gz-auth-submit:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.gz-profile-box {
+  background: #0c0f16;
+  border: 1px solid rgba(0, 247, 255, 0.3);
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.gz-profile-box p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.gz-profile-box span {
+  color: #00f7ff;
+  font-weight: 600;
+}
+
+.gz-profile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.gz-auth-secondary {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 247, 255, 0.5);
+  background: transparent;
+  color: #00f7ff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/*Términos y Condiciones */
+.gz-auth-terms label {
+  cursor: pointer;
+}
+
+.gz-terms-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #00f7ff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.gz-terms-link-btn:hover {
+  text-decoration: underline;
+}
+
+.gz-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(3, 6, 14, 0.78);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: gzFadeIn 0.2s ease;
+}
+
+.gz-modal-card {
+  width: 100%;
+  max-width: 560px;
+  background: #0d1626;
+  border: 2px solid #00f7ff;
+  border-radius: 14px;
+  box-shadow:
+    0 0 24px rgba(0, 247, 255, 0.45),
+    inset 0 0 12px rgba(0, 247, 255, 0.1);
+  color: #f8fafc;
+  overflow: hidden;
+  animation: gzScaleIn 0.2s ease;
+}
+
+.gz-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 1.4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.gz-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.gz-modal-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(0, 247, 255, 0.5));
+}
+
+.gz-modal-title-group h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.gz-modal-close {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.65rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.15rem 0.4rem;
+  transition: color 0.15s ease;
+}
+
+.gz-modal-close:hover {
+  color: #00f7ff;
+}
+
+.gz-modal-body {
+  padding: 1.4rem 1.5rem 1rem;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+
+.gz-modal-welcome {
+  margin: 0 0 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.gz-modal-body p {
+  margin: 0 0 1rem;
+}
+
+.gz-modal-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.gz-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.85rem 1.5rem 1.35rem;
+}
+
+.gz-modal-accept-btn {
+  padding: 0.6rem 1.35rem;
+  border: none;
+  border-radius: 8px;
+  background: #00f7ff;
+  color: #05080f;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(0, 247, 255, 0.45);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.gz-modal-accept-btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+@keyframes gzFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gzScaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}

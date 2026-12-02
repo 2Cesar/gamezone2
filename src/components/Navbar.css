@@ -1,0 +1,198 @@
+.gz-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.75rem 2rem;
+  background-color: #161229;
+  border-bottom: 2px solid #7c3aed;
+  color: #ffffff;
+}
+
+.gz-navbar__left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.gz-brand__logo {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.gz-brand {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.gz-brand:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 8px rgba(0, 247, 255, 0.65));
+}
+
+.gz-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.gz-nav-link {
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  color: #e9d5ff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.35rem 0.5rem;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.gz-nav-link:hover,
+.gz-nav-link.is-active {
+  color: #00f7ff;
+  text-decoration: none;
+  text-shadow: 0 0 10px rgba(0, 247, 255, 0.45);
+}
+
+.gz-navbar__right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.gz-search {
+  display: flex;
+  align-items: center;
+  background-color: #2b2447;
+  border: 1px solid #6d28d9;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.gz-search__input {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  padding: 0.45rem 0.75rem;
+  width: 210px;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.gz-search__input::placeholder {
+  color: #c4b5fd;
+}
+
+.gz-search__btn {
+  background: #3b2d6b;
+  border: none;
+  color: #ffffff;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.gz-search__btn:hover {
+  background: #6d28d9;
+  color: #00f7ff;
+}
+
+.gz-icon-btn,
+.gz-navbar__icon-btn {
+  position: relative;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 50%;
+  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.gz-icon-btn:hover,
+.gz-icon-btn:focus-visible,
+.gz-icon-btn.is-active,
+.gz-navbar__icon-btn:hover,
+.gz-navbar__icon-btn:focus-visible,
+.gz-navbar__icon-btn.is-active {
+  color: #00f7ff;
+  border-color: #00f7ff;
+  background-color: rgba(0, 247, 255, 0.08);
+  box-shadow: 0 0 12px rgba(0, 247, 255, 0.45);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.gz-user-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 247, 255, 0.14);
+  border: 1.5px solid #00f7ff;
+  color: #00f7ff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 0 10px rgba(0, 247, 255, 0.4);
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gz-icon-btn:hover .gz-user-avatar,
+.gz-icon-btn:focus-visible .gz-user-avatar,
+.gz-icon-btn.is-active .gz-user-avatar,
+.gz-navbar__icon-btn:hover .gz-user-avatar,
+.gz-navbar__icon-btn:focus-visible .gz-user-avatar,
+.gz-navbar__icon-btn.is-active .gz-user-avatar {
+  background: #00f7ff;
+  color: #05080f;
+  box-shadow: 0 0 14px rgba(0, 247, 255, 0.75);
+}
+
+.gz-cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: linear-gradient(90deg, #9333ea, #06b6d4);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  box-shadow: 0 0 8px rgba(0, 247, 255, 0.55);
+}
+
+@media (max-width: 768px) {
+  .gz-navbar {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+
+  .gz-search__input {
+    width: 130px;
+  }
+}
