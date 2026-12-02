@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import logoImg from '../assets/logo.png'
 import './Navbar.css'
 
@@ -9,9 +10,17 @@ export default function Navbar({
   cantidadCarrito = 0,
   usuarioActual = null,
 }) {
+  const [menuAbierto, setMenuAbierto] = useState(false)
+
   const manejarSubmit = (e) => {
     e.preventDefault()
+    setMenuAbierto(false)
     if (onCambiarSeccion) onCambiarSeccion('catalogo')
+  }
+
+  const seleccionarSeccion = (seccion) => {
+    setMenuAbierto(false)
+    if (onCambiarSeccion) onCambiarSeccion(seccion)
   }
 
   const inicialUsuario = usuarioActual?.nombreUsuario
@@ -24,31 +33,34 @@ export default function Navbar({
         <button
           type="button"
           className="gz-brand"
-          onClick={() => onCambiarSeccion && onCambiarSeccion('inicio')}
+          onClick={() => seleccionarSeccion('inicio')}
           aria-label="GameZone Inicio"
         >
           <img src={logoImg} alt="Logo GameZone" className="gz-brand__logo" />
         </button>
 
-        <nav className="gz-nav-links" aria-label="Navegación principal">
+        <nav
+          className={`gz-nav-links ${menuAbierto ? 'is-open' : ''}`}
+          aria-label="Navegación principal"
+        >
           <button
             type="button"
             className={`gz-nav-link ${seccionActiva === 'inicio' ? 'is-active' : ''}`}
-            onClick={() => onCambiarSeccion && onCambiarSeccion('inicio')}
+            onClick={() => seleccionarSeccion('inicio')}
           >
             Inicio
           </button>
           <button
             type="button"
             className={`gz-nav-link ${seccionActiva === 'categorias' ? 'is-active' : ''}`}
-            onClick={() => onCambiarSeccion && onCambiarSeccion('categorias')}
+            onClick={() => seleccionarSeccion('categorias')}
           >
             Categorías
           </button>
           <button
             type="button"
             className={`gz-nav-link ${seccionActiva === 'comunidad' ? 'is-active' : ''}`}
-            onClick={() => onCambiarSeccion && onCambiarSeccion('comunidad')}
+            onClick={() => seleccionarSeccion('comunidad')}
           >
             Comunidad
           </button>
@@ -73,42 +85,62 @@ export default function Navbar({
           </button>
         </form>
 
-        <button
-          type="button"
-          className="gz-navbar__icon-btn gz-navbar__cart-btn"
-          onClick={() => onCambiarSeccion && onCambiarSeccion('carrito')}
-          aria-label="Ver carrito de compras"
-        >
-          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="2">
-            <circle cx="9" cy="20" r="1.5" />
-            <circle cx="18" cy="20" r="1.5" />
-            <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.5L22 7H6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          {cantidadCarrito > 0 && (
-            <span className="gz-cart-badge">{cantidadCarrito}</span>
-          )}
-        </button>
-
-        <button
-          type="button"
-          className={`gz-navbar__icon-btn ${seccionActiva === 'usuario' ? 'is-active' : ''}`}
-          onClick={() => onCambiarSeccion && onCambiarSeccion('usuario')}
-          aria-label={
-            usuarioActual
-              ? `Perfil de ${usuarioActual.nombreUsuario}`
-              : 'Perfil y registro de usuario'
-          }
-          title={usuarioActual ? usuarioActual.nombreUsuario : 'Iniciar sesión / Registrarse'}
-        >
-          {inicialUsuario ? (
-            <span className="gz-user-avatar">{inicialUsuario}</span>
-          ) : (
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="12" cy="8" r="4" />
-              <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" strokeLinecap="round" />
+        <div className="gz-navbar__actions">
+          <button
+            type="button"
+            className="gz-navbar__icon-btn gz-navbar__cart-btn"
+            onClick={() => seleccionarSeccion('carrito')}
+            aria-label="Ver carrito de compras"
+          >
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="9" cy="20" r="1.5" />
+              <circle cx="18" cy="20" r="1.5" />
+              <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.5L22 7H6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-          )}
-        </button>
+            {cantidadCarrito > 0 && (
+              <span className="gz-cart-badge">{cantidadCarrito}</span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            className={`gz-navbar__icon-btn ${seccionActiva === 'usuario' ? 'is-active' : ''}`}
+            onClick={() => seleccionarSeccion('usuario')}
+            aria-label={
+              usuarioActual
+                ? `Perfil de ${usuarioActual.nombreUsuario}`
+                : 'Perfil y registro de usuario'
+            }
+            title={usuarioActual ? usuarioActual.nombreUsuario : 'Iniciar sesión / Registrarse'}
+          >
+            {inicialUsuario ? (
+              <span className="gz-user-avatar">{inicialUsuario}</span>
+            ) : (
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" strokeLinecap="round" />
+              </svg>
+            )}
+          </button>
+
+          <button
+            type="button"
+            className={`gz-navbar__icon-btn gz-menu-toggle ${menuAbierto ? 'is-active' : ''}`}
+            onClick={() => setMenuAbierto((prev) => !prev)}
+            aria-label={menuAbierto ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={menuAbierto}
+          >
+            {menuAbierto ? (
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+              </svg>
+            )}
+          </button>
+        </div>
       </div>
     </header>
   )

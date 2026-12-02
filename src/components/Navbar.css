@@ -7,6 +7,7 @@
   background-color: #161229;
   border-bottom: 2px solid #7c3aed;
   color: #ffffff;
+  position: relative;
 }
 
 .gz-navbar__left {
@@ -67,6 +68,16 @@
   display: flex;
   align-items: center;
   gap: 1rem;
+}
+
+.gz-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.gz-menu-toggle {
+  display: none;
 }
 
 .gz-search {
@@ -189,10 +200,66 @@
 @media (max-width: 768px) {
   .gz-navbar {
     flex-wrap: wrap;
+    gap: 0.75rem;
     padding: 0.75rem 1rem;
   }
 
+  .gz-navbar__left {
+    order: 1;
+    gap: 0;
+  }
+
+  .gz-navbar__right {
+    display: contents;
+  }
+
+  .gz-navbar__actions {
+    order: 2;
+    margin-left: auto;
+    gap: 0.45rem;
+  }
+
+  .gz-menu-toggle {
+    display: inline-flex;
+    border-color: rgba(124, 58, 237, 0.75);
+  }
+
+  .gz-search {
+    order: 3;
+    width: 100%;
+  }
+
   .gz-search__input {
-    width: 130px;
+    width: 100%;
+    flex: 1;
+  }
+
+  .gz-nav-links {
+    display: none;
+    order: 4;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    padding-top: 0.65rem;
+    margin-top: 0.15rem;
+    border-top: 1px solid rgba(124, 58, 237, 0.45);
+  }
+
+  .gz-nav-links.is-open {
+    display: flex;
+  }
+
+  .gz-nav-link {
+    width: 100%;
+    text-align: left;
+    font-size: 1.05rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+  }
+
+  .gz-nav-link:hover,
+  .gz-nav-link.is-active {
+    background-color: rgba(0, 247, 255, 0.08);
   }
 }
